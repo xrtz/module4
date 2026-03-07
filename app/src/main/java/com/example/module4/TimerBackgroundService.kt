@@ -57,7 +57,7 @@ class TimerBackgroundService : Service() {
 
     private fun showNotification(seconds: Int) {
         val notification = NotificationCompat.Builder(this, "timer_background_channel")
-            .setContentTitle("⏰ Таймер завершён!")
+            .setContentTitle("Таймер завершён!")
             .setContentText("Время вышло! Прошло $seconds секунд")
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
