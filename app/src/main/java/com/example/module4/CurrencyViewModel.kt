@@ -13,7 +13,7 @@ class CurrencyViewModel : ViewModel() {
     private val _rate = MutableStateFlow(90.5)
     val rate: StateFlow<Double> = _rate.asStateFlow()
 
-    private val _trend = MutableStateFlow(0) // 1 = вверх, -1 = вниз, 0 = равно
+    private val _trend = MutableStateFlow(0)
     val trend: StateFlow<Int> = _trend.asStateFlow()
 
     init {
