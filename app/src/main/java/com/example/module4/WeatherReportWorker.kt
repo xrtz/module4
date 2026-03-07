@@ -18,8 +18,6 @@ class WeatherReportWorker(context: Context, params: WorkerParameters) : Coroutin
                 setForeground(createForegroundInfo("Формируем отчёт..."))
 
                 delay(1500)
-
-                // Извлекаем все возможные температуры из inputData (они придут от предыдущих воркеров)
                 val temps = mutableListOf<Int>()
                 val cityNames = mutableListOf<String>()
 
