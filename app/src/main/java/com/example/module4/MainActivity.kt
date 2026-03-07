@@ -53,7 +53,6 @@ fun Task11Screen() {
     var isEnabled by remember { mutableStateOf(false) }
     var nextReminderText by remember { mutableStateOf("") }
 
-    // Подписка на состояние
     LaunchedEffect(Unit) {
         dataStore.isEnabled.collectLatest { enabled ->
             isEnabled = enabled
@@ -65,12 +64,10 @@ fun Task11Screen() {
         }
     }
 
-    // Запрос разрешения на уведомления (Android 13+)
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         if (!isGranted) {
-            // Можно показать сообщение
         }
     }
 
@@ -93,7 +90,6 @@ fun Task11Screen() {
             modifier = Modifier.padding(bottom = 32.dp)
         )
 
-        // Индикатор состояния
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(bottom = 24.dp)
@@ -111,7 +107,6 @@ fun Task11Screen() {
             )
         }
 
-        // Следующее напоминание
         if (isEnabled && nextReminderText.isNotEmpty()) {
             Card(
                 modifier = Modifier
